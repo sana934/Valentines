@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Surgeon ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('love.jpg') no-repeat center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      padding: 35px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      max-width: 380px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #e60073;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    #countdown {
+      font-weight: bold;
+      color: #ff3366;
+      margin-bottom: 18px;
+    }
+
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 8px;
+    }
+
+    .yes {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    .no {
+      background-color: #ddd;
+      position: absolute;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: #ff4d88;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <h1>Hey my surgeon ❤️</h1>
+    <p>Will you be my Valentine, Shazan? 💖</p>
+
+    <div id="countdown"></div>
+
+    <button class="yes" onclick="yesClicked()">Yes 💕</button>
+    <button class="no" onmouseover="moveNo()">No 🙈</button>
+  </div>
+
+  <script>
+    /* YES click */
+    function yesClicked() {
+      document.getElementById("card").innerHTML = `
+        <h1>You said YES 🥰❤️</h1>
+        <p>Happy Valentine’s Day, my love 🌹</p>
+        <p>Forever yours,<br><b>Sana</b></p>
+      `;
+    }
+
+    /* NO button runs away */
+    function moveNo() {
+      const btn = document.querySelector(".no");
+      btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    }
+
+    /* Floating hearts generator */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 300);
+
+    /* Countdown to Valentine */
+    const countdownEl = document.getElementById("countdown");
+    const valentineDate = new Date("Feb 14, 2026 00:00:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = valentineDate - now;
+
+      if (diff < 0) {
+        countdownEl.innerHTML = "Happy Valentine’s Day ❤️";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+      countdownEl.innerHTML =
+        `Valentine’s Day in ${days} days ${hours} hrs ${mins} mins 💘`;
+    }, 1000);
+  </script>
+
+</body>
+</html>
